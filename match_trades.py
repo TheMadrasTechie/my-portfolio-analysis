@@ -71,7 +71,8 @@ def match_trades(df: pd.DataFrame):
                 matched_qty = min(remaining_to_sell, lot_qty)
 
                 profit_loss = (price - buy_price) * matched_qty
-                total_amount = price * matched_qty
+                total_amount_buy = buy_price * matched_qty
+                total_amount_sell = price * matched_qty
                 holding_duration = ttime - buy_time
 
                 matched_rows.append({
@@ -80,7 +81,8 @@ def match_trades(df: pd.DataFrame):
                     "buy_price": buy_price,
                     "sell_price": price,
                     "profit_loss": round(profit_loss, 2),
-                    "total_amount": round(total_amount, 2),
+                    "total_amount_buy": round(total_amount_buy, 2),
+                    "total_amount_sell": round(total_amount_sell, 2),
                     "buy_time": buy_time,
                     "sell_time": ttime,
                     "holding_duration": str(holding_duration),
