@@ -75,12 +75,20 @@ def match_trades(df: pd.DataFrame):
                 total_amount_sell = price * matched_qty
                 holding_duration = ttime - buy_time
 
+                if profit_loss > 0:
+                    result = "Profit"
+                elif profit_loss < 0:
+                    result = "Loss"
+                else:
+                    result = "Breakeven"
+
                 matched_rows.append({
                     "symbol": symbol,
                     "matched_quantity": matched_qty,
                     "buy_price": buy_price,
                     "sell_price": price,
                     "profit_loss": round(profit_loss, 2),
+                    "result": result,
                     "total_amount_buy": round(total_amount_buy, 2),
                     "total_amount_sell": round(total_amount_sell, 2),
                     "buy_time": buy_time,
